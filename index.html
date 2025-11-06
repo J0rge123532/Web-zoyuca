@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuntamiento de Tezoyuca, Edo. de México</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Configuración de color principal para Tezoyuca (Mockup: Azul Institucional) */
+        :root {
+            --color-primary: #004d99; /* Azul oscuro */
+            --color-accent: #e53e3e; /* Rojo de acento */
+        }
+
+        .text-primary { color: var(--color-primary); }
+        .bg-primary { background-color: var(--color-primary); }
+        .bg-accent { background-color: var(--color-accent); }
+        .hover-bg-accent:hover { background-color: var(--color-accent); }
+        .border-primary { border-color: var(--color-primary); }
+
+        /* Estilos base con la fuente Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        /* Dark Mode adjustments */
+        .dark {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+        .dark .bg-white {
+            background-color: #2d3748;
+        }
+        .dark .text-gray-800 {
+            color: #e2e8f0;
+        }
+        .dark input, .dark select, .dark textarea {
+            background-color: #4a5568;
+            color: #e2e8f0;
+            border-color: #718096;
+        }
+        .dark .shadow-lg {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+        }
+        .img1{
+            width: 670px;
+            height: 250px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 transition-colors duration-300">
+
+    <!-- Script de datos y lógica -->
+    <script>
+        // --- 1. Base de Datos Mockup (Directorio de Comercios) ---
+        const comerciosData = [
+            { nombre: "Panadería 'El Trigo Dorado'", categoria: "Alimentos", direccion: "Av. Principal #102", telefono: "55 1234 5678", email: "trigo@tezoyuca.mx" },
+            { nombre: "Ferretería 'La Cabaña'", categoria: "Servicios", direccion: "Calle Juárez #5", telefono: "55 8765 4321", email: "cabaña@tezoyuca.mx" },
+            { nombre: "Farmacia 'San Miguel'", categoria: "Salud", direccion: "Blvd. Revolución #20", telefono: "55 1122 3344", email: "sanmiguel@tezoyuca.mx" },
+            { nombre: "Taller Mecánico 'El Rayo'", categoria: "Automotriz", direccion: "Carretera Fed. s/n", telefono: "55 5566 7788", email: "rayo@tezoyuca.mx" },
+            { nombre: "Papelería 'La Pluma Feliz'", categoria: "Educación", direccion: "C. Hidalgo #45", telefono: "55 9988 7766", email: "pluma@tezoyuca.mx" },
+            { nombre: "Consultorio Dental 'Sonrisa Brillante'", categoria: "Salud", direccion: "Av. Principal #210", telefono: "55 2468 1357", email: "sonrisa@tezoyuca.mx" },
+            { nombre: "Mercería 'Los Hilos de la Abuela'", categoria: "Textil", direccion: "Mercado Local P-12", telefono: "55 3690 2581", email: "hilos@tezoyuca.mx" },
+            { nombre: "Restaurante 'El Sazón de Mamá'", categoria: "Alimentos", direccion: "C. Morelos #30", telefono: "55 1010 2020", email: "sazon@tezoyuca.mx" },
+        ];
+
+        // --- 2. Lógica del Directorio ---
+
+        /**
+         * Renderiza la lista de comercios basada en el filtro.
+         * @param {Array} list - Lista de comercios a renderizar.
+         */
+        function renderComercios(list) {
+            const container = document.getElementById('comercios-list');
+            if (!container) return;
+
+            container.innerHTML = '';
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="md:col-span-3 text-center py-10 dark:text-gray-400">
+                        <p class="text-xl font-semibold">No se encontraron comercios.</p>
+                        <p class="text-sm">Intenta con otra palabra clave o categoría.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.forEach(comercio => {
+                const card = document.createElement('div');
+                card.className = 'bg-white dark:bg-gray-700 p-6 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition duration-300 border-t-4 border-primary';
+                
+                card.innerHTML = `
+                    <h3 class="text-xl font-bold mb-2 text-primary dark:text-blue-300">${comercio.nombre}</h3>
+                    <p class="text-sm font-semibold text-gray-600 dark:text-gray-300 mb-3">${comercio.categoria}</p>
+                    <div class="space-y-1 text-sm text-gray-700 dark:text-gray-200">
+                        <p class="flex items-center"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>${comercio.direccion}</p>
+                        <p class="flex items-center"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>${comercio.telefono}</p>
+                        <p class="flex items-center"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-2 4v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"></path></svg>${comercio.email}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        /**
+         * Filtra y busca en la lista de comercios.
+         */
+        function filterComercios() {
+            const searchInput = document.getElementById('search-input').value.toLowerCase();
+            const categorySelect = document.getElementById('category-select').value;
+
+            const filteredList = comerciosData.filter(comercio => {
+                const matchesSearch = comercio.nombre.toLowerCase().includes(searchInput) ||
+                                      comercio.direccion.toLowerCase().includes(searchInput);
+                
+                const matchesCategory = categorySelect === '' || comercio.categoria === categorySelect;
+
+                return matchesSearch && matchesCategory;
+            });
+
+            renderComercios(filteredList);
+        }
+
+        // --- 3. Lógica de Modo Oscuro (Dark Mode) ---
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('tezoyuca-dark-mode', isDark);
+
+            // Cambiar ícono del botón
+            const icon = document.getElementById('dark-mode-icon');
+            if (icon) {
+                icon.innerHTML = isDark ? 
+                    '<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a1 1 0 01.99.9h-1.98A1 1 0 0112 2zm0 18a1 1 0 01-1 1h2a1 1 0 010-2h-2a1 1 0 01-1 1zm8.5-6a1 1 0 01-1 1h-2a1 1 0 010-2h2a1 1 0 011 1zm-17 0a1 1 0 01-1 1h-2a1 1 0 010-2h2a1 1 0 011 1zm12.95-6.55a.75.75 0 010 1.06l-1.42 1.42a.75.75 0 01-1.06-1.06l1.42-1.42a.75.75 0 011.06 0zm-10.6 10.6a.75.75 0 010 1.06l-1.42 1.42a.75.75 0 01-1.06-1.06l1.42-1.42a.75.75 0 011.06 0zm-1.42-1.42a.75.75 0 010-1.06l1.42-1.42a.75.75 0 011.06 1.06l-1.42 1.42a.75.75 0 01-1.06 0zm10.6-10.6a.75.75 0 010-1.06l1.42-1.42a.75.75 0 011.06 1.06l-1.42 1.42a.75.75 0 01-1.06 0zM12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>' : 
+                    '<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M21.5 13a9.5 9.5 0 01-9.9-10.8A1 1 0 0011 2a10 10 0 1010 10 1 1 0 00-.5 1z"/></svg>';
+            }
+        }
+        
+        /**
+         * Inicialización
+         */
+        window.onload = function() {
+            // Aplicar modo oscuro si está guardado
+            const isDarkMode = localStorage.getItem('tezoyuca-dark-mode') === 'true';
+            if (isDarkMode) {
+                document.documentElement.classList.add('dark');
+            }
+            toggleDarkMode(); // Llama para establecer el ícono inicial correcto
+
+            // Inicializar el directorio al cargar la página
+            renderComercios(comerciosData);
+
+            // Asignar eventos a los inputs de búsqueda/filtro
+            document.getElementById('search-input').addEventListener('input', filterComercios);
+            document.getElementById('category-select').addEventListener('change', filterComercios);
+
+            // Generar opciones únicas para el filtro de categorías
+            const categories = [...new Set(comerciosData.map(c => c.categoria))].sort();
+            const categorySelect = document.getElementById('category-select');
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat;
+                option.textContent = cat;
+                categorySelect.appendChild(option);
+            });
+        };
+    </script>
+
+    <!-- Header y Navegación -->
+    <header class="sticky top-0 z-50 bg-white dark:bg-gray-800 shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo/Título -->
+            <div class="flex items-center">
+                <!-- Icono Placeholder del Ayuntamiento -->
+                <svg class="w-8 h-8 text-primary mr-3 dark:text-blue-400" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7l10 5 10-5-10-5zm0 14.5l-8-4v6l8 4 8-4v-6l-8 4z"/></svg>
+                <h1 class="text-xl font-extrabold text-gray-900 dark:text-gray-100 hidden sm:block">
+                    Gobierno de Tezoyuca
+                </h1>
+                <h1 class="text-xl font-extrabold text-gray-900 dark:text-gray-100 sm:hidden">
+                    Tezoyuca
+                </h1>
+            </div>
+
+            <!-- Navegación y Botón de Modo Oscuro -->
+            <nav class="flex items-center space-x-4 md:space-x-6">
+                <a href="#inicio" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 font-semibold transition duration-150">Inicio</a>
+                <a href="#directorio" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 font-semibold transition duration-150">Directorio</a>
+                <a href="#institucion" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 font-semibold transition duration-150">Alianza</a>
+                <a href="#contacto" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 font-semibold transition duration-150">Contacto</a>
+
+                <button id="dark-mode-toggle" onclick="toggleDarkMode()" class="p-2 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition">
+                    <span id="dark-mode-icon">
+                        <!-- Icono será gestionado por JS -->
+                    </span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 space-y-16">
+        
+        <!-- 1. Sección de Información General (Hero) -->
+        <section id="inicio" class="text-center bg-white dark:bg-gray-700 p-8 md:p-12 rounded-2xl shadow-xl">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4 text-primary dark:text-blue-400">
+                ¡Bienvenido a Tezoyuca!
+            </h2>
+            <p class="text-lg md:text-xl text-gray-700 dark:text-gray-300 max-w-3xl mx-auto mb-6">
+                Trabajando juntos por un municipio más próspero, seguro e innovador. 
+                Aquí encontrará información vital y recursos para apoyar nuestra economía local.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#directorio" class="bg-primary hover:bg-blue-800 text-white font-bold py-3 px-8 rounded-full transition duration-300 shadow-md">
+                    Explora el Comercio Local
+                </a>
+                <a href="#contacto" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-8 rounded-full transition duration-300 shadow-md dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-gray-100">
+                    Trámites y Servicios
+                </a>
+            </div>
+            <!-- Mockup de Imagen Representativa del Municipio -->
+            <div class="mt-8 overflow-hidden rounded-xl h-48 md:h-64 bg-gray-300 dark:bg-gray-600 flex items-center justify-center">
+                <p class="text-gray-600 dark:text-gray-400 text-lg font-semibold"> <img src="tezoyuca.jpg" alt=""></p>
+            </div>
+        </section>
+
+        <!-- 2. Sección del Directorio de Comercios Locales (Dinámico) -->
+        <section id="directorio" class="py-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 text-primary dark:text-blue-400">
+                Directorio de Comercios Locales
+            </h2>
+
+            <!-- Barra de Búsqueda y Filtro -->
+            <div class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-lg mb-8 flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    placeholder="Buscar por nombre o dirección..."
+                    class="flex-grow p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary dark:bg-gray-800 dark:border-gray-600 dark:text-white"
+                >
+                <select 
+                    id="category-select"
+                    class="p-3 border border-gray-300 rounded-lg md:w-1/4 focus:ring-2 focus:ring-primary focus:border-primary dark:bg-gray-800 dark:border-gray-600 dark:text-white"
+                >
+                    <option value="">Todas las Categorías</option>
+                    <!-- Opciones generadas por JS -->
+                </select>
+                <button 
+                    onclick="filterComercios()"
+                    class="bg-accent hover-bg-accent text-white font-semibold py-3 px-6 rounded-lg transition duration-300 md:w-auto"
+                >
+                    Buscar
+                </button>
+            </div>
+
+            <!-- Lista de Comercios -->
+            <div id="comercios-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Las tarjetas de comercios se insertarán aquí con JavaScript -->
+            </div>
+        </section>
+
+        <!-- 3. Sección de la Institución Académica Aliada -->
+        <section id="institucion" class="py-8 bg-primary dark:bg-gray-900 p-8 md:p-12 rounded-2xl text-white">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-white">
+                Alianza Científica y Tecnológica
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                
+                <!-- Columna 1: Diseño Gráfico (Placeholder) -->
+                <div class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-xl">
+                    <h3 class="text-2xl font-bold mb-4 text-primary dark:text-blue-300">
+                        Instituto Tecnológico Superior de Tezoyuca (ITST)
+                    </h3>
+                    <p class="text-gray-700 dark:text-gray-200 mb-4">
+                        El Ayuntamiento de Tezoyuca impulsa la innovación y el desarrollo a través de alianzas estratégicas. 
+                        Nuestra colaboración con el ITST fortalece la educación y la aplicación de tecnología para el beneficio municipal.
+                    </p>
+                    <div class="w-full h-64 bg-gray-100 dark:bg-gray-600 flex items-center justify-center rounded-lg border-2 border-dashed border-gray-400 dark:border-gray-500">
+                        <p class="text-sm text-gray-500 dark:text-gray-400 text-center p-4 font-semibold">
+                            <!-- Este es el espacio para integrar el "Diseño Gráfico" que su equipo está elaborando. -->
+                            <img class="img1" src="Captura de pantalla 2025-11-06 114948.png" alt="">
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Impacto y Programas -->
+                <div class="space-y-6 text-gray-100 dark:text-gray-200">
+                    <h3 class="text-2xl font-bold text-white">Programas Clave</h3>
+                    <ul class="space-y-3 list-disc list-inside">
+                        <li>Becas Municipales para estudiantes de Ingeniería y Ciencias.</li>
+                        <li>Laboratorios Móviles de Innovación Tecnológica en comunidades.</li>
+                        <li>Proyectos de Investigación Aplicada para la gestión hídrica y urbanística.</li>
+                        <li>Capacitación en habilidades digitales para pequeños comerciantes.</li>
+                    </ul>
+                    <a href="#" class="inline-block bg-accent hover:bg-red-700 text-white font-semibold py-2 px-6 rounded-full transition duration-300 shadow-md">
+                        Conoce más del ITST
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Sección de Contacto (Footer) -->
+        <section id="contacto" class="py-8">
+            <div class="bg-gray-100 dark:bg-gray-800 p-8 md:p-10 rounded-2xl shadow-xl text-center">
+                <h2 class="text-3xl font-bold mb-4 text-primary dark:text-blue-400">
+                    Contacto y Ubicación
+                </h2>
+                <p class="text-lg text-gray-700 dark:text-gray-300 mb-6 max-w-xl mx-auto">
+                    Si tiene dudas, sugerencias o necesita realizar un trámite, estamos a su servicio.
+                </p>
+                
+                <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-8">
+                    <!-- Dirección -->
+                    <div class="text-left bg-white dark:bg-gray-700 p-6 rounded-xl shadow-md">
+                        <p class="font-semibold text-xl text-primary dark:text-blue-300 mb-2">Oficinas Centrales</p>
+                        <p class="text-gray-700 dark:text-gray-200">Palacio Municipal s/n, Col. Centro, Tezoyuca, Edo. Méx.</p>
+                        <p class="text-gray-700 dark:text-gray-200">C.P. 56000</p>
+                    </div>
+                    
+                    <!-- Teléfono/Email -->
+                    <div class="text-left bg-white dark:bg-gray-700 p-6 rounded-xl shadow-md">
+                        <p class="font-semibold text-xl text-primary dark:text-blue-300 mb-2">Información</p>
+                        <p class="text-gray-700 dark:text-gray-200">Teléfono: (55) 1234-5678</p>
+                        <p class="text-gray-700 dark:text-gray-200">Email: contacto@tezoyuca.gob.mx</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 dark:bg-black text-white mt-12 py-6">
+        <div class="container mx-auto px-4 text-center text-sm">
+            <p>&copy; 2025 CECyTEM Tezoyuca, Estado de México. Todos los derechos reservados.</p>
+            <p class="mt-1 text-gray-400">Jorge Luis Juarez Velazco y Cristopher Cortes Dominguez 503</p>
+        </div>
+    </footer>
+
+</body>
+</html>
